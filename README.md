@@ -10,3 +10,7 @@ Live site: https://carljoshuancube.github.io/theCapital/
 - `f/` tour pictures, `h/` venture photos, `l/` logos
 
 Prices come from a scoring model. This is not a public offer of shares.
+
+## Editing
+
+Sign in at https://carljoshuancube.github.io/theCapital/admin/ (`admin/index.html`). Edits are saved in a Neon database and laid over the JSON files here. `cloud.js` holds the public database addresses; only signed-in editors can save.
