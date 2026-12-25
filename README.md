@@ -1,1 +1,12 @@
-# theCapital
+# The Capital investor board
+
+29 African ventures, each with a feature tour, an elevator pitch, an indicative price per share and its main risk.
+
+Live site: https://carljoshuancube.github.io/theCapital/
+
+- `index.html`: the page
+- `ventures.json`: names, pitches and scores behind each price
+- `features.json`: feature tour text
+- `f/` tour pictures, `h/` venture photos, `l/` logos
+
+Prices come from a scoring model. This is not a public offer of shares.
