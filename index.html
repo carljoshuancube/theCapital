@@ -106,7 +106,7 @@ html[data-m=drawer] #fm{width:290px}html[data-m=drawer] #fm span{opacity:1}html[
 html[data-m=fold] #fm{clip-path:circle(0 at var(--cx,60px) var(--cy,36px));visibility:hidden;transition:clip-path .55s cubic-bezier(.65,0,.25,1),width .35s,visibility 0s .55s}html:not([data-m=fold]) #fi{transform:rotate(180deg) scale(0);opacity:0}
 #bd{position:fixed;inset:0;z-index:30;background:#0007;display:none}
 @media(min-width:900px){body{transition:padding .45s}html:not([data-m=fold]) body{padding-left:100px}}@media(min-width:1150px){html[data-m=drawer] body{padding-left:314px}}
-@media(max-width:899px){#fi{left:auto;right:14px;top:18px}#fm{left:auto;right:8px;top:50%;bottom:auto;transform:translateY(-50%);width:60px;max-height:calc(100dvh - 110px);padding:6px;--cx:30px;--cy:30px}#fm button{padding:0 12px;min-height:46px}html[data-m=rail] #fm.away{opacity:0;pointer-events:none}#fm{transition:clip-path .55s cubic-bezier(.65,0,.25,1),width .35s,opacity .25s}html[data-m=drawer] #fm{top:0;right:0;transform:none;height:100dvh;max-height:none;width:300px;border-radius:24px 0 0 24px;padding:14px}html[data-m=drawer] #bd{display:block}}
+@media(max-width:899px){#fi{left:auto;right:14px;top:18px}#fi.away{transform:translateY(-80px);opacity:0;pointer-events:none}#fm{left:auto;right:8px;top:50%;bottom:auto;transform:translateY(-50%);width:60px;max-height:calc(100dvh - 110px);padding:6px;--cx:30px;--cy:30px}#fm button{padding:0 12px;min-height:46px}html[data-m=rail] #fm.away{opacity:0;pointer-events:none}#fm{transition:clip-path .55s cubic-bezier(.65,0,.25,1),width .35s,opacity .25s}html[data-m=drawer] #fm{top:0;right:0;transform:none;height:100dvh;max-height:none;width:300px;border-radius:24px 0 0 24px;padding:14px}html[data-m=drawer] #bd{display:block}}
 </style>
 <button id="fi" aria-label="Open menu" aria-controls="fm" aria-expanded="false"><i></i><i></i><i></i></button><div id="bd"></div>
 <nav id="fm" aria-label="Main"></nav>
@@ -261,7 +261,7 @@ function nav(){$('fm').innerHTML=`<button id="fx" aria-label="Fold the menu">${i
 const mode=m=>{R.dataset.m=m;try{localStorage.tcMenu=m}catch(e){}$('fi').setAttribute('aria-expanded',m!='fold');$('chev')?.setAttribute('aria-expanded',m=='drawer')};
 $('fi').onclick=()=>{mode('rail');$('fm').classList.remove('away');$('fx').focus({preventScroll:true})};$('bd').onclick=()=>mode('fold');
 $('fm').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='fx'){mode('fold');$('fi').focus()}else if(b.id=='chev')mode(R.dataset.m=='drawer'?'rail':'drawer');else if(b.dataset.n=='backstage')stage();else{$(b.dataset.n).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(innerWidth<900)mode('fold')}};
-let ly=0;addEventListener('scroll',()=>{$('fm').classList.toggle('away',scrollY>ly&&scrollY>80);ly=scrollY},{passive:true});
+let ly=0;addEventListener('scroll',()=>{const dn=scrollY>ly&&scrollY>80;$('fm').classList.toggle('away',dn);$('fi').classList.toggle('away',dn);ly=scrollY},{passive:true});
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&act!=e.target.id){act=e.target.id;nav()}}),{rootMargin:'-49% 0px -49% 0px'});NV.forEach(n=>spy.observe($(n[0])));
 
 /* Backstage */
