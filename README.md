@@ -4,7 +4,7 @@
 Each venture also has a one-page 9:16 slide to share as a JPEG or PDF: add `-slide` to its link, for example `#ruralbnb-slide`.
 Add `-pack` for the nine-slide investor pack (PDF or JPEG). Its words live in `pack.json` and can be edited on the Pack tab at `/admin/`. The font in `t/` is Bricolage Grotesque, under the SIL Open Font License.
 
-Live site: https://carljoshuancube.github.io/theCapital/
+Live site: https://thecapitalafrica.vercel.app/ (this shows the GitHub Pages site under a shorter address)
 
 - `index.html`: the page
 - `ventures.json`: names, pitches and scores behind each price
