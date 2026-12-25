@@ -1,6 +1,7 @@
 # The Capital investor board
 
 29 African ventures, each with a feature tour, an elevator pitch, an indicative price per share and its main risk.
+Each venture also has a one-page 9:16 slide to share as a JPEG or PDF: add `-slide` to its link, for example `#ruralbnb-slide`.
 
 Live site: https://carljoshuancube.github.io/theCapital/
 
