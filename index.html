@@ -184,7 +184,7 @@ html[data-m=fold] #fm{clip-path:circle(0 at var(--cx,60px) var(--cy,36px));visib
 <script>{
 const $=i=>document.getElementById(i),R=document.documentElement,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 usd=n=>'$'+Math.round(n).toLocaleString('en-US'),px=n=>'$'+n.toFixed(2),num=n=>Math.floor(n).toLocaleString('en-US'),
-LOGO=new Set('ruralbnb zim365 cjnha chikafu comedyinc fundd leapfrog capital a54 fga masports pp homemakers tototo 2raw soz village pothole mutea totem concierge repblsh'.split(' ')),
+LOGO=new Set('ruralbnb zim365 cjnha chikafu comedyinc fundd leapfrog capital a54 fga masports pp homemakers tototo soz village pothole mutea totem concierge repblsh'.split(' ')),
 NOH=new Set(['tappy','fundd','soz','polymath']),
 SEC={'Stay & travel':'Homes, trips and the rooms people sleep in','Money & markets':'Tools that help people find, track and grow money','Tickets & payments':'Getting people through the gate','Food & drink':'African flavour, on the plate and in the bottle','Stage & screen':'Comedy, sport, music and radio','Learn & work':'Skills, schools and paid work','Business & craft':'Design and making','Play':'Games for children and grown-ups'},
 FA=[['The idea','A real problem with a clear buyer'],['The product','How much is built and working'],['The team','Skill and time behind it'],['The partners','Signed or likely allies']],
@@ -206,7 +206,7 @@ let FT0={};const NEWV={n:'New venture',s:'Business & craft',p:'#0b0b0b',wc:'#fff
 function apply(){const ex=Object.keys(OV).filter(k=>k!='site'&&!BASE.some(b=>b.id==k)).map(id=>({...NEWV,id,added:1}));V=[...BASE,...ex].map(b=>calc({...b,...(OV[b.id]||{})})).filter(v=>!v.off);FT={};for(const v of V){const f=v.ft||FT0[v.id];if(f?.length)FT[v.id]=f}
 const st=OV.site||{};if(st.wa)WA=String(st.wa).replace(/\D/g,'');if(st.h1)$('hh').textContent=st.h1;if(st.intro)$('hp').textContent=st.intro.replace('{n}',V.length);if(st.wa){$('waf').href='https://wa.me/'+WA;$('waf').textContent='+'+WA}const top=[...V].sort((a,b)=>b.price-a.price);
 if($('cnt'))$('cnt').textContent=V.length;
-const W=['ruralbnb','chikafu','zim365','masports','totem','fundd','a54','tototo','leapfrog','2raw','fga','comedyinc','cjnha','pp','mutea','pothole'].map(i=>V.find(v=>v.id==i)).filter(Boolean);
+const W=['ruralbnb','chikafu','zim365','masports','totem','fundd','a54','tototo','leapfrog','fga','comedyinc','cjnha','pp','mutea','pothole'].map(i=>V.find(v=>v.id==i)).filter(Boolean);
 $('wall').innerHTML=W.map(v=>`<button data-o="${v.id}" aria-label="${esc(v.n)}, ${px(v.price)} a share">${tile(v)}<span class="n">${px(v.price)}</span></button>`).join('');
 const t=top.map(v=>`<span class="n">${esc(v.n)}<b>${px(v.price)}</b></span>`).join('');$('tick').innerHTML=t+t;list();basket();galT();galF();galS();galP();
 const r=V.find(v=>v.id=='ruralbnb'&&!v.man)||V.find(v=>!v.man);$('ex').hidden=!r;if(r)$('ex').innerHTML=`<h3>Worked example: ${esc(r.n)}</h3>`+bars(r)+`<div class="eq"><span>${usd(r.val)} ÷ ${num(r.sh)} shares</span><b class="n">${px(r.price)}</b></div>`;}
