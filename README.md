@@ -9,6 +9,7 @@ Live site: https://thecapitalafrica.vercel.app/ (this shows the GitHub Pages sit
 - `index.html`: the page
 - `ventures.json`: names, pitches and scores behind each price
 - `features.json`: feature tour text
+- `videos.json`: the videos shown for each venture. The files and their cover pictures are in `v/`. Add `-video` to a venture link to play its short video, for example `#ruralbnb-video`.
 - `f/` tour pictures, `h/` venture photos, `l/` logos
 
 Prices come from a scoring model. This is not a public offer of shares.
