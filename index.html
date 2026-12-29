@@ -259,7 +259,7 @@ $('pf').addEventListener('touchend',e=>{if(sx==null||!cur)return;const x=e.chang
 /* One-page slide: one 9:16 page per venture, shared as JPEG or PDF */
 const pic=async u=>createImageBitmap(await(await fetch(u)).blob()),HOME=document.querySelector('[property="og:url"]').content;
 let Sv=null,Sl=[],Sb=null,Sn=0,Sk='jpg',Sp=false,So={};
-const siteOf=v=>v.w&&!/github\.io/i.test(v.w)?String(v.w):'',linkOf=v=>{const w=siteOf(v).trim().replace(/^https?:\/\//i,'').replace(/\/$/,'');return w?['https://'+w,w]:[HOME+'#'+v.id,HOME.replace(/^https:\/\//,'')+'#'+v.id]};
+const siteOf=v=>v.w&&!/github\.io/i.test(v.w)?String(v.w):'',linkOf=v=>{const r=siteOf(v).trim().replace(/^https?:\/\//i,''),w=r.replace(/\/$/,'');return w?['https://'+r,w]:[HOME+'#'+v.id,HOME.replace(/^https:\/\//,'')+'#'+v.id]};
 async function paint(v,k,price){const W=1080,H=1920,FH=190,c=document.createElement('canvas');c.width=W*k;c.height=H*k;const x=c.getContext('2d');x.scale(k,k);x.imageSmoothingQuality='high';
 await Promise.all([400,500,600,700,800].map(w=>document.fonts.load(`${w} 40px Montserrat`).catch(()=>{})));
 const F=(w,s)=>x.font=`${w} ${s}px Montserrat, Arial, sans-serif`,lines=(t,w)=>{const o=[];for(const p of String(t).split(/\n+/)){let l='';for(let a of p.split(/\s+/)){while(x.measureText(a).width>w&&a.length>1){let n=a.length-1;while(n>1&&x.measureText(a.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(a.slice(0,n));a=a.slice(n)}if(l&&x.measureText(l+' '+a).width>w){o.push(l);l=a}else l=l?l+' '+a:a}if(l)o.push(l)}return o},
