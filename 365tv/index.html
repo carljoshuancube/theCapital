@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>365 TV</title>
+<meta name="claude:search" content="365 TV is a working hotel smart TV interface for an African eco-lodge. It opens on a full-screen room video with a Welcome to your room button, then offers a film and series hub, room service orders sent to WhatsApp by QR code, a stay planner with suggested days, photo slideshows and quote requests, a guest centre with tours, transfers and car hire, a split-flap airport flight board for Victoria Falls, Harare and Bulawayo, and a live hotel health dashboard. Dark, warm, photographic look with a folding side menu and glass panels, driven by TV remote arrows or a mouse. Similar to a hospitality IPTV or Netflix-style lodge app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/styles.css">
+<script>/* restore the Fold Menu state before first paint */
+{let m;try{m=localStorage.getItem("365tv-menu")}catch{}
+document.documentElement.classList.add(m==="folded"||(!m&&innerWidth/innerHeight<1.15)?"folded":"rail");
+let l;try{l=localStorage.getItem("365tv-menulight")}catch{}if(l==="1")document.documentElement.classList.add("lightmenu")}</script>
+</head>
+<body>
+<div id="app"></div>
+<button id="foldicon" data-f data-a="menu|open" aria-label="Open menu" aria-controls="fold" aria-expanded="false"><i></i><i></i><i></i></button>
+<div id="foldback"></div>
+<aside id="fold" data-z data-enter="1" aria-label="Main menu"></aside>
+<img id="mark" src="assets/brand/365-logo-white.png" alt="365">
+<div id="layers"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="hints" id="hints"></div>
+<script src="data/mockData.js"></script>
+<script src="data/flights.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
